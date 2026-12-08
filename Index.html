@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Potatoes Likes You | Potato Goodness</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>      
+<div class="logo">
+  <div class="brand-icon">🥔</div>
+  <div class="brand-text">
+    <span class="brand-name">Potatoes Likes You</span>
+    <span class="brand-tagline">A Little Potato, A Lot of Happiness.</span>
+  </div>
+</div>
+
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="welcome">WELCOME TO POTATO HEAVEN!</p>
+
+        <h1>A Little Potato,<br>
+        A Lot of Happiness.</h1>
+
+        <p>
+          Crispy, delicious, and made with love.
+          Discover your new favorite potato treats!
+        </p>
+
+        <a href="#menu" class="main-button">
+          Explore Our Menu
+        </a>
+      </div>
+
+      <div class="product-image">
+  <img
+    src="https://images.unsplash.com/photo-1526230427044-d092040d48dc?auto=format&fit=crop&w=900&q=80"
+    alt="Golden crispy classic french fries"
+  >
+</div>
+<div class="product-image">
+      <img
+          src="https://images.unsplash.com/photo-1762284513031-3d7ad15562bc?auto=format&fit=crop&w=900&q=80"
+              alt="Cheesy loaded french fries"
+                >
+                </div>
+
+                <div class="product-image">
+                      <img
+                          src="https://images.unsplash.com/photo-1788619588209-9753d70e5f5b?auto=format&fit=crop&w=900&q=80"
+                              alt="Seasoned crispy potato wedges"
+                                >
+                                </div>
+    </section>
+
+    <section class="menu" id="menu">
+      <p class="welcome">MADE FOR POTATO LOVERS</p>
+      <h2>Our Best Sellers</h2>
+      <p class="section-description">
+        Happiness comes in different potato flavors!
+      </p>
+
+      <div class="products">
+
+        <div class="product-card"><div class="product-image">
+              <img
+                  src="https://images.unsplash.com/photo-1526230427044-d092040d48dc?auto=format&fit=crop&w=900&q=80"
+                      alt="Golden crispy classic french fries"
+                        >
+                        </div>
+          <h3>Classic Fries</h3>
+          <p>Golden and crispy potato fries.</p>
+          <strong>₱59</strong>
+          <button onclick="addToCart('Classic Fries', 59)">
+            Add to Order
+          </button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                  <img
+                      src="https://images.unsplash.com/photo-1762284513031-3d7ad15562bc?auto=format&fit=crop&w=900&q=80"
+                          alt="Cheesy loaded french fries"
+                            >
+                            </div>
+          <h3>Cheesy Potatoes</h3>
+          <p>Potato goodness with cheesy flavor.</p>
+          <strong>₱79</strong>
+          <button onclick="addToCart('Cheesy Potatoes', 79)">
+            Add to Order
+          </button>
+        </div>
+        <div class="product-card">            <div class="product-image">
+  <img
+    src="https://images.unsplash.com/photo-1788619588209-9753d70e5f5b?auto=format&fit=crop&w=900&q=80"
+    alt="Seasoned crispy potato wedges"
+  >
+</div>         
+          <h3>Potato Wedges</h3>
+          <p>Thick-cut potatoes, crispy outside.</p>
+          <strong>₱69</strong>
+          <button onclick="addToCart('Potato Wedges', 69)">
+            Add to Order
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <h2>Why Potatoes Likes You?</h2>
+      <p>
+        We believe that good food brings happiness.
+        Potatoes Likes You is all about serving
+        delicious and satisfying potato snacks
+        that everyone can enjoy.
+      </p>
+    </section>
+
+    <section class="cart" id="cart">
+      <h2>Your Order 🛒</h2>
+      <p>Items added: <span id="cart-count">0</span></p>
+      <ul id="cart-items">
+        <li>Your order is currently empty.</li>
+      </ul>
+      <h3>Total: ₱<span id="total">0</span></h3>
+      <button onclick="clearCart()">Clear Order</button>
+    </section>
+
+
+<section class="checkout" id="checkout">
+
+  <div class="checkout-heading">
+      <p class="welcome">READY TO ENJOY YOUR POTATOES?</p>
+          <h2>Complete Your Order 🥔</h2>
+              <p>Fill in your details to prepare your order.</p>
+                </div>
+
+                  <form id="order-form">
+
+                      <label for="customer-name">Full Name</label>
+                          <input
+                                type="text"
+                                      id="customer-name"
+                                            placeholder="Enter your full name"
+                                                  required
+                                                      >
+
+                                                          <label for="customer-phone">Contact Number</label>
+                                                              <input
+                                                                    type="tel"
+                                                                          id="customer-phone"
+                                                                                placeholder="Enter your contact number"
+                                                                                      required
+                                                                                          >
+
+                                                                                              <label for="order-type">Order Type</label>
+                                                                                                  <select id="order-type" required>
+                                                                                                        <option value="">Choose order type</option>
+                                                                                                              <option value="Pickup">Pickup</option>
+                                                                                                                    <option value="Delivery">Delivery</option>
+                                                                                                                        </select>
+
+                                                                                                                            <label for="customer-address">
+                                                                                                                                  Delivery Address (if applicable)
+                                                                                                                                      </label>
+                                                                                                                                          <textarea
+                                                                                                                                                id="customer-address"
+                                                                                                                                                      placeholder="Enter your delivery address"
+                                                                                                                                                            rows="3"
+                                                                                                                                                                ></textarea>
+
+                                                                                                                                                                    <label for="order-notes">Additional Requests</label>
+                                                                                                                                                                        <textarea
+                                                                                                                                                                              id="order-notes"
+                                                                                                                                                                                    placeholder="Any special requests?"
+                                                                                                                                                                                          rows="3"
+                                                                                                                                                                                              ></textarea>
+
+                                                                                                                                                                                                  <div class="checkout-total">
+                                                                                                                                                                                                        <span>Your Total:</span>
+                                                                                                                                                                                                              <strong>₱<span id="checkout-total">0</span></strong>
+                                                                                                                                                                                                                  </div>
+
+                                                                                                                                                                                                                      <button type="submit" class="place-order">
+                                                                                                                                                                                                                            Place My Order
+                                                                                                                                                                                                                                </button>
+
+                                                                                                                                                                                                                                  </form>
+
+                                                                                                                                                                                                                                    <div id="order-confirmation" hidden></div>
+
+                                                                                                                                                                                                                                    </section>
+                                                                                                                                                                                                                                    
+
+    <section class="contact" id="contact">
+      <h2>Let's Connect!</h2>
+      <p>Thank you for visiting Potatoes Likes You!</p>
+      <p>Follow us on social media for updates and promos.</p>
+      <p>Email: wilquins064@gmail.com</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Potatoes Likes You. All Rights Reserved.</p>
+    <p>Made with 🥔 and love!</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
