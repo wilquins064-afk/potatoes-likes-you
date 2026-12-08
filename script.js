@@ -1,433 +1,102 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+let cart = [];
+let total = 0;
 
-:root {
-  --cream: #FFF8EB;
-    --light-potato: #F4D49B;
-      --caramel: #A9602C;
-        --dark-brown: #49321F;
-          --white: #FFFFFF;
-          }
+function addToCart(name, price) {
+  cart.push({
+    name: name,
+    price: price
+  });
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
+  total += price;
+
+  updateCart();
+
+  document.getElementById("order-confirmation").hidden = true;
 }
 
+function updateCart() {
+  const count = document.getElementById("cart-count");
+  const items = document.getElementById("cart-items");
+  const totalDisplay = document.getElementById("total");
+  const checkoutTotal = document.getElementById("checkout-total");
 
-body {
-  font-family: 'DM Sans', Arial, sans-serif;
-  background: var(--cream);
-  color: var(--dark-brown);
-}
+  count.textContent = cart.length;
+  totalDisplay.textContent = total;
+  checkoutTotal.textContent = total;
 
-header {
-  background: #fff;
-  padding: 18px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
+  items.innerHTML = "";
 
-.logo {
-  display: flex;
-    align-items: center;
-      gap: 12px
-      }
-
-      .brand-icon {
-        width: 52px;
-          height: 52px;
-            background: var(--light-potato);
-              border-radius: 50%;
-                display: flex;
-                  align-items: center;
-                    justify-content: center;
-                      font-size: 29px;
-                        border: 2px solid #E8BD78;
-                        }
-
-                        .brand-text {
-                          display: flex;
-                            flex-direction: column;
-                              gap: 4px;
-                              }
-
-                              .brand-name {
-                                font-family: 'Playfair Display', serif;
-                                  font-size: 21px;
-                                    font-weight: 800;
-                                      color: var(--dark-brown);
-                                      }
-
-                                      .brand-tagline {
-                                        font-size: 10px;
-                                          color: var(--caramel);
-                                            letter-spacing: 0.5px;
-                                            }
-
-
-
-nav {
-  display: flex;
-  gap: 15px;
-  flex-wrap: wrap;
-}
-
-nav a {
-  text-decoration: none;
-  color: #49321f;
-  font-weight: bold;
-  font-size: 14px;
-}
-
-nav a:hover {
-  color: #e69a35;
-}
-
-.hero {
-  background: #f9e4bd;
-  padding: 75px 8%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-  min-height: 400px;
-}
-
-.hero-content {
-  max-width: 550px;
-}
-
-.welcome {
-  color: #bd792b;
-  font-size: 13px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  margin-bottom: 15px;
-}
-
-.hero h1 {
-  font-family: 'Playfair Display', serif;
-    font-size: clamp(35px, 6vw, 55px);
-      font-weight: 800;
-        margin-bottom: 20px;
-          line-height: 1.15;
-          }
-
-
-.hero-content > p:not(.welcome) {
-  line-height: 1.7;
-  margin-bottom: 25px;
-}
-
-.main-button {
-  display: inline-block;
-  background: #a96125;
-  color: white;
-  text-decoration: none;
-  padding: 14px 22px;
-  border-radius: 30px;
-  font-weight: bold;
-}
-
-.main-button:hover {
-  background: #754018;
-}
-
-.potato-image {
-  font-size: clamp(90px, 18vw, 180px);
-}
-
-.menu {
-  padding: 65px 7%;
-  text-align: center;
-}
-
-.menu h2,
-.about h2,
-.contact h2,
-.cart h2 {
-  font-size: 32px;
-  margin-bottom: 15px;
-}
-
-.section-description {
-  color: #806c59;
-  margin-bottom: 35px;
-}
-
-.products {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-  margin-top: 30px;
-}
-
-.product-card {
-  background: white;
-  padding: 25px 18px;
-  border-radius: 18px;
-  box-shadow: 0 4px 15px #00000010;
-}
-
-
-.product-image {
-  width: 100%;
-    height: 210px;
-      overflow: hidden;
-        border-radius: 15px;
-          margin-bottom: 18px;
-            background: #FFF0D7;
-              padding: 0;
-              }
-
-              .product-image img {
-                width: 100%;
-                  height: 100%;
-                    object-fit: cover;
-                      display: block;
-                        transition: transform 0.4s ease;
-                        }
-
-                        .product-card:hover .product-image img {
-                          transform: scale(1.07);
-                          }
-                          
-
-.product-card h3 {
-  margin-bottom: 12px;
-}
-
-.product-card p {
-  color: #806c59;
-  font-size: 14px;
-  line-height: 1.5;
-  margin-bottom: 15px;
-}
-
-.product-card strong {
-  display: block;
-  color: #a96125;
-  font-size: 20px;
-  margin-bottom: 15px;
-}
-
-button {
-  background: #a96125;
-  color: white;
-  border: none;
-  padding: 12px 18px;
-  border-radius: 25px;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-button:hover {
-  background: #754018;
-}
-
-.about {
-  background: #f9e4bd;
-  padding: 65px 10%;
-  text-align: center;
-}
-
-.about p {
-  max-width: 650px;
-  margin: auto;
-  line-height: 1.8;
-}
-
-.cart {
-  padding: 55px 8%;
-  text-align: center;
-}
-
-.cart ul {
-  list-style: none;
-  margin: 20px 0;
-  line-height: 2;
-}
-
-.cart h3 {
-  margin: 15px;
-}
-
-.contact {
-  background: #fff0d7;
-  padding: 55px 8%;
-  text-align: center;
-}
-
-.contact p {
-  margin: 12px 0;
-}
-
-footer {
-  background: #49321f;
-  color: white;
-  text-align: center;
-  padding: 25px;
-  font-size: 13px;
-  line-height: 2;
-}
-
-@media (max-width: 650px) {
-  header {
-    flex-direction: column;
+  if (cart.length === 0) {
+    items.innerHTML =
+      "<li>Your order is currently empty.</li>";
+    return;
   }
 
-  nav {
-    justify-content: center;
-    gap: 12px;
-  }
+  cart.forEach(function(item) {
+    const li = document.createElement("li");
 
-  .hero {
-    flex-direction: column;
-    text-align: center;
-    padding: 55px 7%;
-  }
+    li.textContent =
+      item.name + " - ₱" + item.price;
 
-  .products {
-    grid-template-columns: 1fr;
-  }
-
-  .menu h2,
-  .about h2,
-  .contact h2,
-  .cart h2 {
-    font-size: 27px;
-  }
+    items.appendChild(li);
+  });
 }
 
-/* Brand styling improvements */
+function clearCart() {
+  cart = [];
+  total = 0;
 
-header {
-  background: var(--white);
-    padding: 16px 7%;
-      box-shadow: 0 3px 12px #49321F0D;
-      }
+  updateCart();
 
-      nav a {
-        transition: color 0.3s ease;
-        }
+  document.getElementById("order-confirmation").hidden = true;
+}
 
-        nav a:hover {
-          color: var(--caramel);
-          }
+document.getElementById("order-form").addEventListener("submit", function(event) {
+  event.preventDefault();
 
-          .main-button,
-          button {
-            background: var(--caramel);
-              transition: all 0.3s ease;
-              }
+  if (cart.length === 0) {
+    alert("Please add at least one product to your order!");
+    return;
+  }
 
-              .main-button:hover,
-              button:hover {
-                background: var(--dark-brown);
-                  transform: translateY(-2px);
-                  }
+  const name = document.getElementById("customer-name").value.trim();
+  const phone = document.getElementById("customer-phone").value.trim();
+  const orderType = document.getElementById("order-type").value;
+  const address = document.getElementById("customer-address").value.trim();
+  const notes = document.getElementById("order-notes").value.trim();
 
-                  .product-card {
-                    border: 1px solid #F0E2CC;
-                      transition: transform 0.3s ease,
-                                    box-shadow 0.3s ease;
-                                    }
+  if (orderType === "Delivery" && address === "") {
+    alert("Please enter your delivery address.");
+    return;
+  }
 
-                                    .product-card:hover {
-                                      transform: translateY(-5px);
-                                        box-shadow: 0 10px 25px #49321F18;
-                                        }
+  const orderDetails = cart.map(function(item) {
+    return item.name + " - ₱" + item.price;
+  }).join("\n");
 
-                                        footer {
-                                          background: var(--dark-brown);
-                                          }
+  const confirmation = document.getElementById("order-confirmation");
 
-                                          @media (max-width: 480px) {
-                                            .brand-name {
-                                                font-size: 17px;
-                                                  }
+  confirmation.textContent =
+    "ORDER DETAILS\n\n" +
+    "Thank you, " + name + "!\n\n" +
+    "Contact: " + phone + "\n" +
+    "Order Type: " + orderType + "\n\n" +
+    "Products:\n" + orderDetails + "\n\n" +
+    "Total: ₱" + total + "\n\n" +
+    "Address: " + (address || "Not applicable") + "\n" +
+    "Additional Requests: " + (notes || "None") + "\n\n" +
+    "Your order details have been prepared. Please contact the business to confirm your order.";
 
-                                                    .brand-tagline {
-                                                        font-size: 9px;
-                                                          }
+  confirmation.hidden = false;
+  confirmation.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+});
 
-                                                            .brand-icon {
-                                                                width: 44px;
-                                                                    height: 44px;
-                                                                        font-size: 24px;
-                                                                          }
-                                                                          }
-
-
-/* CHECKOUT SECTION */
-
-.checkout {
-  background: #FFF1D8;
-    padding: 65px 8%;
-    }
-
-    .checkout-heading {
-      text-align: center;
-        margin-bottom: 35px;
-        }
-
-        .checkout-heading h2 {
-          font-family: 'Playfair Display', serif;
-            font-size: 32px;
-              margin-bottom: 12px;
-              }
-
-              .checkout-heading > p:last-child {
-                color: #806C59;
-                }
-
-                #order-form {
-                  background: white;
-                    max-width: 600px;
-                      margin: auto;
-                        padding: 30px;
-                          border-radius: 20px;
-                            box-shadow: 0 5px 20px #49321F12;
-                            }
-
-                            #order-form label {
-                              display: block;
-                                font-weight: bold;
-                                  margin: 18px 0 8px;
-                                  }
-
-                                  #order-form input,
-                                  #order-form select,
-                                  #order-form textarea {
-                                    width: 100%;
-                                      padding: 13px;
-                                        border: 1px solid #E8D8C2;
-                                          border-radius: 10px;
-                                            font-family: inherit;
-                                              font-size: 14px;
-                                                background: #FFFCF6;
-                                                  color: #49321F;
-                                                  }
-
-                                                  #order-form input:focus,
-                                                  #order-form select:focus,
-                                                  #order-form textarea:focus {
-                                                    outline: 2px solid #D9A35E;
-                                                      border-color: #A9602C;
-                                                      }
-
-                                                      #order-form textarea {
-                                                        resize: vertical;
-                                                        }
-
-                                                        .checkout-total {
-                                                          display: flex;
+// Display initial cart information
+updateCart();                                                display: flex;
                                                             justify-content: space-between;
                                                               align-items: center;
                                                                 border-top: 1px solid #E8D8C2;
